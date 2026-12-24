@@ -62,5 +62,15 @@ The result: your favorite PC racing games can be played with nothing more than y
 
 ### 🖥️ PC Setup
 
-1. Install `vJoy` and configure at least 1 axis (X).
-2. Run the Python UDP server + vJoy bridge (`python server.py`).
+1. Install `vJoy` and configure at least 1 axis (X), **or** use the Xbox 360 mode below (`ViGEmBus` + `vgamepad`, recommended for Need for Speed / F1 games).
+2. Run the Python UDP server (`python udp_server/server_xbox.py` for Xbox 360 XInput + haptic rumble, or `python udp_server/server.py` for vJoy).
+
+---
+
+## 🏎️ Xbox 360 Controller Mode & Mobile Upgrades
+
+* **Virtual Xbox 360 XInput Bridge (`udp_server/server_xbox.py`)**: Uses `vgamepad` + ViGEmBus on UDP port `3333` with `DEADZONE_DEG = 2.0`, `ANTI_DEADZONE = 0.18`, `STEER_CURVE = 0.82`, and `FULL_LOCK_ANGLE = 25.0`.
+* **Upgraded Landscape Mobile Controller (`app/`)**:
+  * Multi-touch **Throttle** (RT), **Brake** (LT), **Nitro** (LB), **Handbrake** (A), and **Re-Center** controls.
+  * Gravity-vector tilt calculation with automatic flat-still drift zeroing (`RE-CENTER` safe re-baseline).
+  * **Crash & Curb Haptic Vibration**: Reads filtered XInput rumble packets (`large >= 45` or `small >= 80`) returned over UDP from `server_xbox.py` and triggers Android vibration via `MainActivity.kt`.

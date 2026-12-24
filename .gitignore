@@ -1,0 +1,6 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local third-party game mod folder
+nfsmwrp40/
